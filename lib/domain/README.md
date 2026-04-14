@@ -1,0 +1,1 @@
+No domínio, defini a interface GridRepository que descreve as operações CRUD sobre GridItem. Essa abstração permite que a camada de apresentação e os casos de uso dependam apenas de contratos, não de implementações concretas. Isso segue o princípio da inversão de dependência e facilita trocar a fonte de dados sem impactar o restante da aplicação
