@@ -45,7 +45,7 @@ class ControladorLogin {
 
     switch (resultado) {
       case LoginResult.success:
-        Navigator.of(context).pushReplacementNamed(AppRoutes.home);
+        Navigator.of(context).pushReplacementNamed(AppRoutes.dashboard);
         break;
       case LoginResult.invalidEmail:
       case LoginResult.invalidPassword:

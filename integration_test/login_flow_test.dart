@@ -1,4 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
@@ -38,9 +39,11 @@ Future<void> _bootstrapForTest() async {
 
   if (_useRealFirebaseAuth) {
     if (Firebase.apps.isEmpty) {
-      await Firebase.initializeApp(
-        options: DefaultFirebaseOptions.currentPlatform,
-      );
+      // `firebase_options.dart` não define Linux; no CI (Ubuntu) usa-se Web.
+      final FirebaseOptions options = defaultTargetPlatform == TargetPlatform.linux
+          ? DefaultFirebaseOptions.web
+          : DefaultFirebaseOptions.currentPlatform;
+      await Firebase.initializeApp(options: options);
     }
     await initDependencies();
   } else {
@@ -59,7 +62,7 @@ void main() {
     await GetIt.instance.reset();
   });
 
-  testWidgets('Faz login e navega para home', (WidgetTester tester) async {
+  testWidgets('Faz login e navega para o dashboard', (WidgetTester tester) async {
     await tester.pumpWidget(const AppTeste());
     await tester.pumpAndSettle();
 
@@ -74,12 +77,11 @@ void main() {
 
     await tester.enterText(emailField, email);
     await tester.enterText(passwordField, password);
-    await tester.tap(find.text('Entrar'));
+    await tester.tap(find.text(LoginStrings.submit));
     await tester.pumpAndSettle(const Duration(seconds: 5));
 
     expect(find.text(LoginStrings.title), findsNothing);
-    expect(find.text(HomeStrings.screenTitle), findsOneWidget);
-    expect(find.text(HomeStrings.draftLabel), findsOneWidget);
+    expect(find.text(DetailsStrings.implementedRulesTitle), findsOneWidget);
   });
 
   testWidgets('Navega entre Dashboard, Editor e Detalhes', (
@@ -99,10 +101,6 @@ void main() {
     await tester.tap(find.text(LoginStrings.submit));
     await tester.pumpAndSettle(const Duration(seconds: 5));
 
-    expect(find.text(HomeStrings.screenTitle), findsOneWidget);
-
-    await tester.tap(find.text('Dashboard'));
-    await tester.pumpAndSettle();
     expect(find.text(DetailsStrings.implementedRulesTitle), findsOneWidget);
 
     await tester.tap(find.text('Editor'));
@@ -112,5 +110,9 @@ void main() {
     await tester.tap(find.text('Detalhes'));
     await tester.pumpAndSettle();
     expect(find.text(DetailsStrings.dynamicIndicatorsTitle), findsOneWidget);
+
+    await tester.tap(find.text('Dashboard'));
+    await tester.pumpAndSettle();
+    expect(find.text(DetailsStrings.implementedRulesTitle), findsOneWidget);
   });
 }
