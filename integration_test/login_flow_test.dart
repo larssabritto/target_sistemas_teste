@@ -12,8 +12,9 @@ import 'package:prova_conceito_target_sistemas/presentation/modules/details/deta
 import 'package:prova_conceito_target_sistemas/presentation/modules/home/home_strings.dart';
 import 'package:prova_conceito_target_sistemas/presentation/modules/login/login_strings.dart';
 
-/// Credenciais via `--dart-define` (*CI* com *secrets* ou máquina local).
-/// Se alguma estiver vazia, usa-se `AuthRepository` simulado (*fake*).
+/// Credenciais via `--dart-define` (local ou CI).
+/// Se email e password estiverem preenchidos e `INTEGRATION_FORCE_FAKE_AUTH` não for `true`, usa Firebase real.
+/// `INTEGRATION_FORCE_FAKE_AUTH=true` força sempre *fake* (útil se o CI falhar com login real no Linux).
 const String _integrationEmail = String.fromEnvironment(
   'INTEGRATION_TEST_EMAIL',
   defaultValue: '',
@@ -22,9 +23,15 @@ const String _integrationPassword = String.fromEnvironment(
   'INTEGRATION_TEST_PASSWORD',
   defaultValue: '',
 );
+const bool _forceFakeAuth = bool.fromEnvironment(
+  'INTEGRATION_FORCE_FAKE_AUTH',
+  defaultValue: false,
+);
 
 bool get _useRealFirebaseAuth =>
-    _integrationEmail.isNotEmpty && _integrationPassword.isNotEmpty;
+    !_forceFakeAuth &&
+    _integrationEmail.isNotEmpty &&
+    _integrationPassword.isNotEmpty;
 
 class _FakeAuthRepository implements AuthRepository {
   @override
@@ -78,7 +85,7 @@ void main() {
     await tester.enterText(emailField, email);
     await tester.enterText(passwordField, password);
     await tester.tap(find.text(LoginStrings.submit));
-    await tester.pumpAndSettle(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
 
     expect(find.text(LoginStrings.title), findsNothing);
     expect(find.text(DetailsStrings.implementedRulesTitle), findsOneWidget);
@@ -99,7 +106,7 @@ void main() {
     await tester.enterText(find.byType(TextFormField).first, email);
     await tester.enterText(find.byType(TextFormField).last, password);
     await tester.tap(find.text(LoginStrings.submit));
-    await tester.pumpAndSettle(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
 
     expect(find.text(DetailsStrings.implementedRulesTitle), findsOneWidget);
 
