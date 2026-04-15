@@ -36,9 +36,9 @@ jobs:
       # evitando erro de "no devices connected" no runner Ubuntu.
       - name: Run integration tests
         run: >
-          flutter test integration_test -d chrome
-          --dart-define=INTEGRATION_TEST_EMAIL="${{ secrets.INTEGRATION_TEST_EMAIL }}"
-          --dart-define=INTEGRATION_TEST_PASSWORD="${{ secrets.INTEGRATION_TEST_PASSWORD }}"
+          flutter test integration_test -d emulator-5554 \
+            --dart-define=INTEGRATION_TEST_EMAIL=... \
+            --dart-define=INTEGRATION_TEST_PASSWORD=...
 
   build-release:
     if: github.ref == 'refs/heads/main'
