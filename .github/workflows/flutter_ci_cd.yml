@@ -32,11 +32,11 @@ jobs:
       - name: Run unit and widget tests
         run: flutter test --coverage
 
-      # As variáveis `env:` do *shell* não chegam ao Dart; é preciso `--dart-define`.
-      # Com *secrets* vazios (ex.: *fork* sem *secrets*), o teste usa *fake* auth.
+      # Testes de integração forçados para rodar em Chrome (Web),
+      # evitando erro de "no devices connected" no runner Ubuntu.
       - name: Run integration tests
         run: >
-          flutter test integration_test
+          flutter test integration_test -d chrome
           --dart-define=INTEGRATION_TEST_EMAIL="${{ secrets.INTEGRATION_TEST_EMAIL }}"
           --dart-define=INTEGRATION_TEST_PASSWORD="${{ secrets.INTEGRATION_TEST_PASSWORD }}"
 
