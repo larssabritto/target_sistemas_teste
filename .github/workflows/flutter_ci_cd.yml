@@ -32,13 +32,12 @@ jobs:
       - name: Run unit and widget tests
         run: flutter test --coverage
 
-      # Testes de integração forçados para rodar em Chrome (Web),
-      # evitando erro de "no devices connected" no runner Ubuntu.
+      # Testes de integração rodando em Linux desktop (runner Ubuntu)
       - name: Run integration tests
         run: >
-          flutter test integration_test -d emulator-5554 \
-            --dart-define=INTEGRATION_TEST_EMAIL=... \
-            --dart-define=INTEGRATION_TEST_PASSWORD=...
+          flutter test integration_test -d linux
+          --dart-define=INTEGRATION_TEST_EMAIL="${{ secrets.INTEGRATION_TEST_EMAIL }}"
+          --dart-define=INTEGRATION_TEST_PASSWORD="${{ secrets.INTEGRATION_TEST_PASSWORD }}"
 
   build-release:
     if: github.ref == 'refs/heads/main'
