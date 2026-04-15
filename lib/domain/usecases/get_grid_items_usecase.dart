@@ -1,10 +1,10 @@
-import 'package:flutter_desafio_login_grid_stats/domain/entities/grid_item.dart';
-import 'package:flutter_desafio_login_grid_stats/domain/repositories/grid_repository.dart';
+import 'package:prova_conceito_target_sistemas/domain/entities/grid_item.dart';
+import 'package:prova_conceito_target_sistemas/domain/repositories/grid_repository.dart';
 
-class GetGridItemsUseCase {
-  GetGridItemsUseCase(this._repository);
+class ObterItensGradeUseCase {
+  ObterItensGradeUseCase(this._repositorio);
 
-  final GridRepository _repository;
+  final GridRepository _repositorio;
 
-  Future<List<GridItem>> call() => _repository.getItems();
+  Future<List<GridItem>> call() => _repositorio.obterItens();
 }

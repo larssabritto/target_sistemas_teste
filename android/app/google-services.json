@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "414197673674",
+    "project_id": "auth-project-f7760",
+    "storage_bucket": "auth-project-f7760.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:414197673674:android:7a0fb4bab7f41dabd84e33",
+        "android_client_info": {
+          "package_name": "com.target.apk"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBOpfKouhOKUHa55pX-R9DXlTtGaMImk9c"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

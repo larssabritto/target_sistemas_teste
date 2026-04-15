@@ -1,1 +1,0 @@
-Implementei um GridLocalDataSource em memória para simular persistência. Ele fornece operações CRUD sobre a entidade GridItem. Essa camada é totalmente desacoplada da UI e pode ser facilmente substituída por outro datasource (como Hive, SQLite ou API REST), mantendo a arquitetura limpa e seguindo o princípio da inversão de dependência

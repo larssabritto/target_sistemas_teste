@@ -1,10 +1,10 @@
-import 'package:flutter_desafio_login_grid_stats/domain/repositories/grid_repository.dart';
+import 'package:prova_conceito_target_sistemas/domain/repositories/grid_repository.dart';
 
-class UpdateGridItemUseCase {
-  UpdateGridItemUseCase(this._repository);
+class AtualizarItemGradeUseCase {
+  AtualizarItemGradeUseCase(this._repositorio);
 
-  final GridRepository _repository;
+  final GridRepository _repositorio;
 
-  Future<void> call(String id, String text) =>
-      _repository.updateItem(id, text);
+  Future<void> call(String id, String texto) =>
+      _repositorio.atualizarItem(id, texto);
 }

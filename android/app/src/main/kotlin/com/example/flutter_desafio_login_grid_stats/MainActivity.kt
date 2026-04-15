@@ -1,4 +1,4 @@
-package com.example.flutter_desafio_login_grid_stats
+package com.target.apk
 
 import io.flutter.embedding.android.FlutterActivity
 

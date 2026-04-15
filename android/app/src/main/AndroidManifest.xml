@@ -1,6 +1,9 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.target.apk"
+    android:versionCode="1"
+    android:versionName="1.0">
     <application
-        android:label="flutter_desafio_login_grid_stats"
+        android:label="TargetAPK"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

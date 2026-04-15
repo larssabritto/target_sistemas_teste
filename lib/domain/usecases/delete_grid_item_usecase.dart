@@ -1,9 +1,9 @@
-import 'package:flutter_desafio_login_grid_stats/domain/repositories/grid_repository.dart';
+import 'package:prova_conceito_target_sistemas/domain/repositories/grid_repository.dart';
 
-class DeleteGridItemUseCase {
-  DeleteGridItemUseCase(this._repository);
+class RemoverItemGradeUseCase {
+  RemoverItemGradeUseCase(this._repositorio);
 
-  final GridRepository _repository;
+  final GridRepository _repositorio;
 
-  Future<void> call(String id) => _repository.deleteItem(id);
+  Future<void> call(String id) => _repositorio.removerItem(id);
 }

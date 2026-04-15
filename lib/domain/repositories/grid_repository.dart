@@ -1,11 +1,11 @@
-import 'package:flutter_desafio_login_grid_stats/domain/entities/grid_item.dart';
+import 'package:prova_conceito_target_sistemas/domain/entities/grid_item.dart';
 
 abstract class GridRepository {
-  Future<List<GridItem>> getItems();
+  Future<List<GridItem>> obterItens();
 
-  Future<void> addItem(String text);
+  Future<void> adicionarItem(String texto);
 
-  Future<void> updateItem(String id, String text);
+  Future<void> atualizarItem(String id, String texto);
 
-  Future<void> deleteItem(String id);
+  Future<void> removerItem(String id);
 }

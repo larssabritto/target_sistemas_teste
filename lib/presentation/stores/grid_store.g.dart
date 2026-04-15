@@ -8,116 +8,119 @@ part of 'grid_store.dart';
 
 // ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps, unnecessary_lambdas, prefer_expression_function_bodies, lines_longer_than_80_chars, avoid_as, avoid_annotating_with_dynamic, no_leading_underscores_for_local_identifiers
 
-mixin _$GridStore on _GridStore, Store {
-  Computed<int>? _$rowCountComputed;
+mixin _$GridStore on GridStoreBase, Store {
+  Computed<int>? _$contagemLinhasComputed;
 
   @override
-  int get rowCount => (_$rowCountComputed ??= Computed<int>(
-    () => super.rowCount,
-    name: '_GridStore.rowCount',
+  int get contagemLinhas => (_$contagemLinhasComputed ??= Computed<int>(
+    () => super.contagemLinhas,
+    name: 'GridStoreBase.contagemLinhas',
   )).value;
-  Computed<int>? _$totalEditsComputed;
+  Computed<int>? _$totalEdicoesComputed;
 
   @override
-  int get totalEdits => (_$totalEditsComputed ??= Computed<int>(
-    () => super.totalEdits,
-    name: '_GridStore.totalEdits',
+  int get totalEdicoes => (_$totalEdicoesComputed ??= Computed<int>(
+    () => super.totalEdicoes,
+    name: 'GridStoreBase.totalEdicoes',
   )).value;
-  Computed<int>? _$totalCharactersComputed;
+  Computed<int>? _$totalCaracteresComputed;
 
   @override
-  int get totalCharacters => (_$totalCharactersComputed ??= Computed<int>(
-    () => super.totalCharacters,
-    name: '_GridStore.totalCharacters',
+  int get totalCaracteres => (_$totalCaracteresComputed ??= Computed<int>(
+    () => super.totalCaracteres,
+    name: 'GridStoreBase.totalCaracteres',
   )).value;
-  Computed<LetterDigitCount>? _$letterDigitCountComputed;
+  Computed<ContagemLetrasDigitos>? _$contagemLetrasDigitosComputed;
 
   @override
-  LetterDigitCount get letterDigitCount =>
-      (_$letterDigitCountComputed ??= Computed<LetterDigitCount>(
-        () => super.letterDigitCount,
-        name: '_GridStore.letterDigitCount',
+  ContagemLetrasDigitos get contagemLetrasDigitos =>
+      (_$contagemLetrasDigitosComputed ??= Computed<ContagemLetrasDigitos>(
+        () => super.contagemLetrasDigitos,
+        name: 'GridStoreBase.contagemLetrasDigitos',
       )).value;
 
-  late final _$itemsAtom = Atom(name: '_GridStore.items', context: context);
+  late final _$itensAtom = Atom(name: 'GridStoreBase.itens', context: context);
 
   @override
-  ObservableList<GridItem> get items {
-    _$itemsAtom.reportRead();
-    return super.items;
+  ObservableList<GridItem> get itens {
+    _$itensAtom.reportRead();
+    return super.itens;
   }
 
   @override
-  set items(ObservableList<GridItem> value) {
-    _$itemsAtom.reportWrite(value, super.items, () {
-      super.items = value;
+  set itens(ObservableList<GridItem> value) {
+    _$itensAtom.reportWrite(value, super.itens, () {
+      super.itens = value;
     });
   }
 
-  late final _$errorMessageAtom = Atom(
-    name: '_GridStore.errorMessage',
+  late final _$mensagemErroAtom = Atom(
+    name: 'GridStoreBase.mensagemErro',
     context: context,
   );
 
   @override
-  String? get errorMessage {
-    _$errorMessageAtom.reportRead();
-    return super.errorMessage;
+  String? get mensagemErro {
+    _$mensagemErroAtom.reportRead();
+    return super.mensagemErro;
   }
 
   @override
-  set errorMessage(String? value) {
-    _$errorMessageAtom.reportWrite(value, super.errorMessage, () {
-      super.errorMessage = value;
+  set mensagemErro(String? value) {
+    _$mensagemErroAtom.reportWrite(value, super.mensagemErro, () {
+      super.mensagemErro = value;
     });
   }
 
-  late final _$loadAsyncAction = AsyncAction(
-    '_GridStore.load',
+  late final _$carregarAsyncAction = AsyncAction(
+    'GridStoreBase.carregar',
     context: context,
   );
 
   @override
-  Future<void> load() {
-    return _$loadAsyncAction.run(() => super.load());
+  Future<void> carregar() {
+    return _$carregarAsyncAction.run(() => super.carregar());
   }
 
-  late final _$addAsyncAction = AsyncAction('_GridStore.add', context: context);
-
-  @override
-  Future<void> add(String text) {
-    return _$addAsyncAction.run(() => super.add(text));
-  }
-
-  late final _$updateAsyncAction = AsyncAction(
-    '_GridStore.update',
+  late final _$adicionarAsyncAction = AsyncAction(
+    'GridStoreBase.adicionar',
     context: context,
   );
 
   @override
-  Future<void> update(String id, String text) {
-    return _$updateAsyncAction.run(() => super.update(id, text));
+  Future<void> adicionar(String texto) {
+    return _$adicionarAsyncAction.run(() => super.adicionar(texto));
   }
 
-  late final _$deleteAsyncAction = AsyncAction(
-    '_GridStore.delete',
+  late final _$atualizarAsyncAction = AsyncAction(
+    'GridStoreBase.atualizar',
     context: context,
   );
 
   @override
-  Future<void> delete(String id) {
-    return _$deleteAsyncAction.run(() => super.delete(id));
+  Future<void> atualizar(String id, String texto) {
+    return _$atualizarAsyncAction.run(() => super.atualizar(id, texto));
+  }
+
+  late final _$removerAsyncAction = AsyncAction(
+    'GridStoreBase.remover',
+    context: context,
+  );
+
+  @override
+  Future<void> remover(String id) {
+    return _$removerAsyncAction.run(() => super.remover(id));
   }
 
   @override
   String toString() {
     return '''
-items: ${items},
-errorMessage: ${errorMessage},
-rowCount: ${rowCount},
-totalEdits: ${totalEdits},
-totalCharacters: ${totalCharacters},
-letterDigitCount: ${letterDigitCount}
+itens: ${itens},
+mensagemErro: ${mensagemErro},
+contagemLinhas: ${contagemLinhas},
+totalEdicoes: ${totalEdicoes},
+totalCaracteres: ${totalCaracteres},
+contagemLetrasDigitos: ${contagemLetrasDigitos}
     ''';
   }
 }
