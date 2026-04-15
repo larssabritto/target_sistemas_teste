@@ -1,22 +1,22 @@
-import 'package:flutter_desafio_login_grid_stats/data/datasources/grid_local_datasource.dart';
-import 'package:flutter_desafio_login_grid_stats/domain/entities/grid_item.dart';
-import 'package:flutter_desafio_login_grid_stats/domain/repositories/grid_repository.dart';
+import 'package:prova_conceito_target_sistemas/data/datasources/grid_local_datasource.dart';
+import 'package:prova_conceito_target_sistemas/domain/entities/grid_item.dart';
+import 'package:prova_conceito_target_sistemas/domain/repositories/grid_repository.dart';
 
 class GridRepositoryImpl implements GridRepository {
-  GridRepositoryImpl(this._local);
+  GridRepositoryImpl(this._fonteLocal);
 
-  final GridLocalDataSource _local;
-
-  @override
-  Future<List<GridItem>> getItems() => _local.getItems();
+  final GridLocalDataSource _fonteLocal;
 
   @override
-  Future<void> addItem(String text) => _local.addItem(text);
+  Future<List<GridItem>> obterItens() => _fonteLocal.obterItens();
 
   @override
-  Future<void> updateItem(String id, String text) =>
-      _local.updateItem(id, text);
+  Future<void> adicionarItem(String texto) => _fonteLocal.adicionarItem(texto);
 
   @override
-  Future<void> deleteItem(String id) => _local.deleteItem(id);
+  Future<void> atualizarItem(String id, String texto) =>
+      _fonteLocal.atualizarItem(id, texto);
+
+  @override
+  Future<void> removerItem(String id) => _fonteLocal.removerItem(id);
 }

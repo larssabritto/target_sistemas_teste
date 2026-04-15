@@ -1,9 +1,9 @@
-import 'package:flutter_desafio_login_grid_stats/domain/repositories/grid_repository.dart';
+import 'package:prova_conceito_target_sistemas/domain/repositories/grid_repository.dart';
 
-class AddGridItemUseCase {
-  AddGridItemUseCase(this._repository);
+class AdicionarItemGradeUseCase {
+  AdicionarItemGradeUseCase(this._repositorio);
 
-  final GridRepository _repository;
+  final GridRepository _repositorio;
 
-  Future<void> call(String text) => _repository.addItem(text);
+  Future<void> call(String texto) => _repositorio.adicionarItem(texto);
 }

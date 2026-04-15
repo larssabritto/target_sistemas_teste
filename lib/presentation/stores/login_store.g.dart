@@ -8,8 +8,8 @@ part of 'login_store.dart';
 
 // ignore_for_file: non_constant_identifier_names, unnecessary_brace_in_string_interps, unnecessary_lambdas, prefer_expression_function_bodies, lines_longer_than_80_chars, avoid_as, avoid_annotating_with_dynamic, no_leading_underscores_for_local_identifiers
 
-mixin _$LoginStore on _LoginStore, Store {
-  late final _$emailAtom = Atom(name: '_LoginStore.email', context: context);
+mixin _$LoginStore on LoginStoreBase, Store {
+  late final _$emailAtom = Atom(name: 'LoginStoreBase.email', context: context);
 
   @override
   String get email {
@@ -25,7 +25,7 @@ mixin _$LoginStore on _LoginStore, Store {
   }
 
   late final _$passwordAtom = Atom(
-    name: '_LoginStore.password',
+    name: 'LoginStoreBase.password',
     context: context,
   );
 
@@ -43,7 +43,7 @@ mixin _$LoginStore on _LoginStore, Store {
   }
 
   late final _$isLoadingAtom = Atom(
-    name: '_LoginStore.isLoading',
+    name: 'LoginStoreBase.isLoading',
     context: context,
   );
 
@@ -61,41 +61,41 @@ mixin _$LoginStore on _LoginStore, Store {
   }
 
   late final _$submitAsyncAction = AsyncAction(
-    '_LoginStore.submit',
+    'LoginStoreBase.submit',
     context: context,
   );
 
   @override
-  Future<String?> submit() {
+  Future<LoginResult> submit() {
     return _$submitAsyncAction.run(() => super.submit());
   }
 
-  late final _$_LoginStoreActionController = ActionController(
-    name: '_LoginStore',
+  late final _$LoginStoreBaseActionController = ActionController(
+    name: 'LoginStoreBase',
     context: context,
   );
 
   @override
   void setEmail(String value) {
-    final _$actionInfo = _$_LoginStoreActionController.startAction(
-      name: '_LoginStore.setEmail',
+    final _$actionInfo = _$LoginStoreBaseActionController.startAction(
+      name: 'LoginStoreBase.setEmail',
     );
     try {
       return super.setEmail(value);
     } finally {
-      _$_LoginStoreActionController.endAction(_$actionInfo);
+      _$LoginStoreBaseActionController.endAction(_$actionInfo);
     }
   }
 
   @override
   void setPassword(String value) {
-    final _$actionInfo = _$_LoginStoreActionController.startAction(
-      name: '_LoginStore.setPassword',
+    final _$actionInfo = _$LoginStoreBaseActionController.startAction(
+      name: 'LoginStoreBase.setPassword',
     );
     try {
       return super.setPassword(value);
     } finally {
-      _$_LoginStoreActionController.endAction(_$actionInfo);
+      _$LoginStoreBaseActionController.endAction(_$actionInfo);
     }
   }
 

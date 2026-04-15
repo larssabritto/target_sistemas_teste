@@ -1,120 +1,132 @@
-import 'package:flutter_desafio_login_grid_stats/domain/entities/grid_item.dart';
-import 'package:flutter_desafio_login_grid_stats/domain/usecases/add_grid_item_usecase.dart';
-import 'package:flutter_desafio_login_grid_stats/domain/usecases/delete_grid_item_usecase.dart';
-import 'package:flutter_desafio_login_grid_stats/domain/usecases/get_grid_items_usecase.dart';
-import 'package:flutter_desafio_login_grid_stats/domain/usecases/update_grid_item_usecase.dart';
 import 'package:mobx/mobx.dart';
+import 'package:prova_conceito_target_sistemas/core/errors/falha_mensagem_mapper.dart';
+import 'package:prova_conceito_target_sistemas/core/validators/texto_validador.dart';
+import 'package:prova_conceito_target_sistemas/domain/entities/grid_item.dart';
+import 'package:prova_conceito_target_sistemas/domain/usecases/add_grid_item_usecase.dart';
+import 'package:prova_conceito_target_sistemas/domain/usecases/delete_grid_item_usecase.dart';
+import 'package:prova_conceito_target_sistemas/domain/usecases/get_grid_items_usecase.dart';
+import 'package:prova_conceito_target_sistemas/domain/usecases/update_grid_item_usecase.dart';
 
 part 'grid_store.g.dart';
 
-class LetterDigitCount {
-  const LetterDigitCount({required this.letters, required this.digits});
+class ContagemLetrasDigitos {
+  const ContagemLetrasDigitos({required this.letras, required this.digitos});
 
-  final int letters;
-  final int digits;
+  final int letras;
+  final int digitos;
 }
 
-// ignore: library_private_types_in_public_api
-class GridStore = _GridStore with _$GridStore;
+class GridStore = GridStoreBase with _$GridStore;
 
-abstract class _GridStore with Store {
-  _GridStore({
-    required GetGridItemsUseCase getItems,
-    required AddGridItemUseCase addItem,
-    required UpdateGridItemUseCase updateItem,
-    required DeleteGridItemUseCase deleteItem,
-  })  : _getItems = getItems,
-        _addItem = addItem,
-        _updateItem = updateItem,
-        _deleteItem = deleteItem;
+abstract class GridStoreBase with Store {
+  GridStoreBase({
+    required ObterItensGradeUseCase obterItens,
+    required AdicionarItemGradeUseCase adicionarItem,
+    required AtualizarItemGradeUseCase atualizarItem,
+    required RemoverItemGradeUseCase removerItem,
+  }) : _obterItens = obterItens,
+       _adicionarItem = adicionarItem,
+       _atualizarItem = atualizarItem,
+       _removerItem = removerItem;
 
-  final GetGridItemsUseCase _getItems;
-  final AddGridItemUseCase _addItem;
-  final UpdateGridItemUseCase _updateItem;
-  final DeleteGridItemUseCase _deleteItem;
+  final ObterItensGradeUseCase _obterItens;
+  final AdicionarItemGradeUseCase _adicionarItem;
+  final AtualizarItemGradeUseCase _atualizarItem;
+  final RemoverItemGradeUseCase _removerItem;
+  @observable
+  ObservableList<GridItem> itens = ObservableList<GridItem>();
 
   @observable
-  ObservableList<GridItem> items = ObservableList<GridItem>();
-
-  @observable
-  String? errorMessage;
+  String? mensagemErro;
 
   @computed
-  int get rowCount => items.length;
+  int get contagemLinhas => itens.length;
 
   @computed
-  int get totalEdits =>
-      items.fold<int>(0, (int sum, GridItem e) => sum + e.editCount);
+  int get totalEdicoes =>
+      itens.fold<int>(0, (int soma, GridItem e) => soma + e.editCount);
 
   @computed
-  int get totalCharacters =>
-      items.fold<int>(0, (int sum, GridItem e) => sum + e.text.length);
+  int get totalCaracteres =>
+      itens.fold<int>(0, (int soma, GridItem e) => soma + e.text.length);
 
   @computed
-  LetterDigitCount get letterDigitCount {
-    int letters = 0;
-    int digits = 0;
-    for (final GridItem item in items) {
+  ContagemLetrasDigitos get contagemLetrasDigitos {
+    int letras = 0;
+    int digitos = 0;
+    for (final GridItem item in itens) {
       for (int i = 0; i < item.text.length; i++) {
         final int c = item.text.codeUnitAt(i);
-        if (_isLetter(c)) {
-          letters++;
-        } else if (_isDigit(c)) {
-          digits++;
+        if (_ehLetra(c)) {
+          letras++;
+        } else if (_ehDigito(c)) {
+          digitos++;
         }
       }
     }
-    return LetterDigitCount(letters: letters, digits: digits);
+    return ContagemLetrasDigitos(letras: letras, digitos: digitos);
   }
 
   @action
-  Future<void> load() async {
-    errorMessage = null;
+  Future<void> carregar() async {
+    mensagemErro = null;
     try {
-      final List<GridItem> list = await _getItems();
-      items = ObservableList<GridItem>.of(list);
-    } on Object catch (e) {
-      errorMessage = e.toString();
+      final List<GridItem> lista = await _obterItens();
+      itens = ObservableList<GridItem>.of(lista);
+    } on Object catch (erro) {
+      mensagemErro = FalhaMensagemMapper.mapear(erro);
     }
   }
 
   @action
-  Future<void> add(String text) async {
-    errorMessage = null;
+  Future<void> adicionar(String texto) async {
+    mensagemErro = null;
+    final String? erroValidacao = TextoValidador.validarObrigatorio(texto);
+    if (erroValidacao != null) {
+      mensagemErro = erroValidacao;
+      return;
+    }
+    final String textoSanitizado = texto.trim();
     try {
-      await _addItem(text);
-      await load();
-    } on Object catch (e) {
-      errorMessage = e.toString();
+      await _adicionarItem(textoSanitizado);
+      await carregar();
+    } on Object catch (erro) {
+      mensagemErro = FalhaMensagemMapper.mapear(erro);
     }
   }
 
   @action
-  Future<void> update(String id, String text) async {
-    errorMessage = null;
+  Future<void> atualizar(String id, String texto) async {
+    mensagemErro = null;
+    final String? erroValidacao = TextoValidador.validarObrigatorio(texto);
+    if (erroValidacao != null) {
+      mensagemErro = erroValidacao;
+      return;
+    }
+    final String textoSanitizado = texto.trim();
     try {
-      await _updateItem(id, text);
-      await load();
-    } on Object catch (e) {
-      errorMessage = e.toString();
+      await _atualizarItem(id, textoSanitizado);
+      await carregar();
+    } on Object catch (erro) {
+      mensagemErro = FalhaMensagemMapper.mapear(erro);
     }
   }
 
   @action
-  Future<void> delete(String id) async {
-    errorMessage = null;
+  Future<void> remover(String id) async {
+    mensagemErro = null;
     try {
-      await _deleteItem(id);
-      await load();
-    } on Object catch (e) {
-      errorMessage = e.toString();
+      await _removerItem(id);
+      await carregar();
+    } on Object catch (erro) {
+      mensagemErro = FalhaMensagemMapper.mapear(erro);
     }
   }
 
-  bool _isLetter(int codeUnit) {
+  bool _ehLetra(int codeUnit) {
     return (codeUnit >= 65 && codeUnit <= 90) ||
         (codeUnit >= 97 && codeUnit <= 122);
   }
 
-  bool _isDigit(int codeUnit) => codeUnit >= 48 && codeUnit <= 57;
+  bool _ehDigito(int codeUnit) => codeUnit >= 48 && codeUnit <= 57;
 }
