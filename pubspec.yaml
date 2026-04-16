@@ -1,0 +1,56 @@
+name: prova_conceito_target_sistemas
+description: "Prova de conceito Flutter para Target Sistemas, utilizando MVVM, Clean Architecture, SOLID e testes automatizados."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+
+   # Firebase
+  firebase_core: ^4.7.0
+  firebase_auth: ^6.4.0
+
+  # UI
+  cupertino_icons: ^1.0.8
+  syncfusion_flutter_charts: ^33.1.49
+
+  # State management e injeção de dependência
+  mobx: ^2.5.0
+  flutter_mobx: ^2.3.0
+  get_it: ^9.2.1
+
+  # Storage
+  shared_preferences: ^2.5.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.1
+
+  # Codegen e lint
+  build_runner: ^2.4.15
+  mobx_codegen: ^2.7.0
+  flutter_lints: ^6.0.0
+
+  # Testes
+  mocktail: ^1.0.3
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/images/logo.png"
+  adaptive_icon_background: "#FFFFFF"
+  adaptive_icon_foreground: "assets/images/logo.png"
