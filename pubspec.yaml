@@ -13,8 +13,8 @@ dependencies:
 
 
    # Firebase
-  firebase_core: ^2.30.0
-  firebase_auth: ^4.19.0
+  firebase_core: ^4.7.0
+  firebase_auth: ^6.4.0
 
   # UI
   cupertino_icons: ^1.0.8
@@ -23,7 +23,7 @@ dependencies:
   # State management e injeção de dependência
   mobx: ^2.5.0
   flutter_mobx: ^2.3.0
-  get_it: ^8.0.3
+  get_it: ^9.2.1
 
   # Storage
   shared_preferences: ^2.5.3
@@ -42,6 +42,8 @@ dev_dependencies:
 
   # Testes
   mocktail: ^1.0.3
+  # integration_test: import de setupFirebaseCoreMocks (Linux + Firebase)
+  firebase_core_platform_interface: ^6.0.3
 
 flutter:
   uses-material-design: true

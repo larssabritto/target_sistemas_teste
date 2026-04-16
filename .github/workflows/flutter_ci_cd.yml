@@ -39,8 +39,9 @@ jobs:
       - name: Run unit and widget tests
         run: flutter test --coverage
 
-      # Com secrets definidos no repositório → login real no Firebase.
-      # Sem secrets (ex.: fork) → strings vazias → auth fake no teste.
+      # Secrets → --dart-define → login Firebase real no teste (utilizador tem de existir no projeto).
+      # PRs de fork: secrets vazios → auth fake. Se o login real no Linux falhar, acrescenta na linha:
+      # --dart-define=INTEGRATION_FORCE_FAKE_AUTH=true
       - name: Run integration tests (Linux headless)
         run: |
           xvfb-run -s "-screen 0 1024x768x24" flutter test integration_test -d linux \

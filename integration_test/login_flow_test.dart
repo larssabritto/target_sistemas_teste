@@ -1,4 +1,5 @@
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_core_platform_interface/test.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -12,9 +13,6 @@ import 'package:prova_conceito_target_sistemas/presentation/modules/details/deta
 import 'package:prova_conceito_target_sistemas/presentation/modules/home/home_strings.dart';
 import 'package:prova_conceito_target_sistemas/presentation/modules/login/login_strings.dart';
 
-/// Credenciais via `--dart-define` (local ou CI).
-/// Se email e password estiverem preenchidos e `INTEGRATION_FORCE_FAKE_AUTH` não for `true`, usa Firebase real.
-/// `INTEGRATION_FORCE_FAKE_AUTH=true` força sempre *fake* (útil se o CI falhar com login real no Linux).
 const String _integrationEmail = String.fromEnvironment(
   'INTEGRATION_TEST_EMAIL',
   defaultValue: '',
@@ -47,7 +45,8 @@ Future<void> _bootstrapForTest() async {
   if (_useRealFirebaseAuth) {
     if (Firebase.apps.isEmpty) {
       // `firebase_options.dart` não define Linux; no CI (Ubuntu) usa-se Web.
-      final FirebaseOptions options = defaultTargetPlatform == TargetPlatform.linux
+      final FirebaseOptions options =
+          defaultTargetPlatform == TargetPlatform.linux
           ? DefaultFirebaseOptions.web
           : DefaultFirebaseOptions.currentPlatform;
       await Firebase.initializeApp(options: options);
@@ -60,6 +59,9 @@ Future<void> _bootstrapForTest() async {
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
+  if (defaultTargetPlatform == TargetPlatform.linux) {
+    setupFirebaseCoreMocks();
+  }
 
   setUp(() async {
     await _bootstrapForTest();
@@ -69,7 +71,9 @@ void main() {
     await GetIt.instance.reset();
   });
 
-  testWidgets('Faz login e navega para o dashboard', (WidgetTester tester) async {
+  testWidgets('Faz login e navega para o dashboard', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const AppTeste());
     await tester.pumpAndSettle();
 
@@ -79,8 +83,9 @@ void main() {
     final String email = _useRealFirebaseAuth
         ? _integrationEmail
         : 'teste@target.com';
-    final String password =
-        _useRealFirebaseAuth ? _integrationPassword : '1234';
+    final String password = _useRealFirebaseAuth
+        ? _integrationPassword
+        : '1234';
 
     await tester.enterText(emailField, email);
     await tester.enterText(passwordField, password);
@@ -100,8 +105,9 @@ void main() {
     final String email = _useRealFirebaseAuth
         ? _integrationEmail
         : 'teste@target.com';
-    final String password =
-        _useRealFirebaseAuth ? _integrationPassword : '1234';
+    final String password = _useRealFirebaseAuth
+        ? _integrationPassword
+        : '1234';
 
     await tester.enterText(find.byType(TextFormField).first, email);
     await tester.enterText(find.byType(TextFormField).last, password);
