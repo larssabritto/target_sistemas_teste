@@ -1,0 +1,48 @@
+name: Flutter CI/CD - prova_conceito_target_sistemas
+
+on:
+  pull_request:
+    branches: [ develop ]
+  push:
+    branches: [ main ]
+
+jobs:
+  analyze-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.41.6'
+
+      - name: Cache pub dependencies
+        uses: actions/cache@v3
+        with:
+          path: ~/.pub-cache
+          key: ${{ runner.os }}-pub-${{ hashFiles('pubspec.lock') }}
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Install Linux dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            clang cmake ninja-build pkg-config \
+            libgtk-3-dev liblzma-dev xvfb
+
+      - name: Analyze code
+        run: flutter analyze
+
+      - name: Run unit and widget tests
+        run: flutter test --coverage
+
+      # Linux: integration_test usa sempre auth *fake* (ver login_flow_test.dart). Os secrets
+      # podem ficar para consistência; em Android/iOS o mesmo código usa-os para login real.
+      - name: Run integration tests (Linux headless)
+        run: |
+          xvfb-run -s "-screen 0 1024x768x24" flutter test integration_test -d linux \
+            --dart-define=INTEGRATION_TEST_EMAIL="${{ secrets.INTEGRATION_TEST_EMAIL }}" \
+            --dart-define=INTEGRATION_TEST_PASSWORD="${{ secrets.INTEGRATION_TEST_PASSWORD }}"
