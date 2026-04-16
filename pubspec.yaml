@@ -42,8 +42,6 @@ dev_dependencies:
 
   # Testes
   mocktail: ^1.0.3
-  # integration_test: import de setupFirebaseCoreMocks (Linux + Firebase)
-  firebase_core_platform_interface: ^6.0.3
 
 flutter:
   uses-material-design: true

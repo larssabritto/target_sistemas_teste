@@ -1,5 +1,4 @@
 import 'package:firebase_core/firebase_core.dart';
-import 'package:firebase_core_platform_interface/test.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,6 +12,9 @@ import 'package:prova_conceito_target_sistemas/presentation/modules/details/deta
 import 'package:prova_conceito_target_sistemas/presentation/modules/home/home_strings.dart';
 import 'package:prova_conceito_target_sistemas/presentation/modules/login/login_strings.dart';
 
+/// No **Linux** (`integration_test -d linux`), o Firebase Auth não expõe os canais Pigeon
+/// necessários (erro em `registerIdTokenListener`, app duplicada com mocks, etc.). Aqui o login
+/// real fica desativado — usa-se *fake*. Para Firebase real, corre em **Android** ou **iOS**.
 const String _integrationEmail = String.fromEnvironment(
   'INTEGRATION_TEST_EMAIL',
   defaultValue: '',
@@ -29,7 +31,8 @@ const bool _forceFakeAuth = bool.fromEnvironment(
 bool get _useRealFirebaseAuth =>
     !_forceFakeAuth &&
     _integrationEmail.isNotEmpty &&
-    _integrationPassword.isNotEmpty;
+    _integrationPassword.isNotEmpty &&
+    defaultTargetPlatform != TargetPlatform.linux;
 
 class _FakeAuthRepository implements AuthRepository {
   @override
@@ -59,9 +62,6 @@ Future<void> _bootstrapForTest() async {
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  if (defaultTargetPlatform == TargetPlatform.linux) {
-    setupFirebaseCoreMocks();
-  }
 
   setUp(() async {
     await _bootstrapForTest();
