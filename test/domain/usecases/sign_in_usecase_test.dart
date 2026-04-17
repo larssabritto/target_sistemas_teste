@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:prova_conceito_target_sistemas/domain/enum/login_result_enum.dart';
 import 'package:prova_conceito_target_sistemas/domain/repositories/auth_repository.dart';
 import 'package:prova_conceito_target_sistemas/domain/usecases/sign_in_usecase.dart';
 
@@ -18,7 +19,7 @@ void main() {
           email: any(named: 'email'),
           password: any(named: 'password'),
         ),
-      ).thenAnswer((_) async {});
+      ).thenAnswer((_) async => LoginResult.success);
     });
 
     test('deve delegar autenticação para o repositório', () async {
