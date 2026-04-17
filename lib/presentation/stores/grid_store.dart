@@ -69,58 +69,44 @@ abstract class GridStoreBase with Store {
 
   @action
   Future<void> carregar() async {
-    mensagemErro = null;
-    try {
+    await _executarAcao(() async {
       final List<GridItemEntity> lista = await _obterItens();
       itens = ObservableList<GridItemEntity>.of(lista);
-    } on Object catch (erro) {
-      mensagemErro = FalhaMensagemMapper.mapear(erro);
-    }
+    });
   }
 
   @action
   Future<void> adicionar(String texto) async {
-    mensagemErro = null;
-    final String? erroValidacao = TextoValidador.validarObrigatorio(texto);
-    if (erroValidacao != null) {
-      mensagemErro = erroValidacao;
+    final String? textoSanitizado = _validarESanitizarTexto(texto);
+    if (textoSanitizado == null) {
       return;
     }
-    final String textoSanitizado = texto.trim();
-    try {
+
+    await _executarAcao(() async {
       await _adicionarItem(textoSanitizado);
       await carregar();
-    } on Object catch (erro) {
-      mensagemErro = FalhaMensagemMapper.mapear(erro);
-    }
+    });
   }
 
   @action
   Future<void> atualizar(String id, String texto) async {
-    mensagemErro = null;
-    final String? erroValidacao = TextoValidador.validarObrigatorio(texto);
-    if (erroValidacao != null) {
-      mensagemErro = erroValidacao;
+    final String? textoSanitizado = _validarESanitizarTexto(texto);
+    if (textoSanitizado == null) {
       return;
     }
-    final String textoSanitizado = texto.trim();
-    try {
+
+    await _executarAcao(() async {
       await _atualizarItem(id, textoSanitizado);
       await carregar();
-    } on Object catch (erro) {
-      mensagemErro = FalhaMensagemMapper.mapear(erro);
-    }
+    });
   }
 
   @action
   Future<void> remover(String id) async {
-    mensagemErro = null;
-    try {
+    await _executarAcao(() async {
       await _removerItem(id);
       await carregar();
-    } on Object catch (erro) {
-      mensagemErro = FalhaMensagemMapper.mapear(erro);
-    }
+    });
   }
 
   bool _ehLetra(int codeUnit) {
@@ -129,4 +115,23 @@ abstract class GridStoreBase with Store {
   }
 
   bool _ehDigito(int codeUnit) => codeUnit >= 48 && codeUnit <= 57;
+
+  String? _validarESanitizarTexto(String texto) {
+    mensagemErro = null;
+    final String? erroValidacao = TextoValidador.validarObrigatorio(texto);
+    if (erroValidacao != null) {
+      mensagemErro = erroValidacao;
+      return null;
+    }
+    return texto.trim();
+  }
+
+  Future<void> _executarAcao(Future<void> Function() acao) async {
+    mensagemErro = null;
+    try {
+      await acao();
+    } on Object catch (erro) {
+      mensagemErro = FalhaMensagemMapper.mapear(erro);
+    }
+  }
 }

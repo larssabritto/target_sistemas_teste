@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:prova_conceito_target_sistemas/core/routes/app_routes.dart';
+import 'package:prova_conceito_target_sistemas/core/navigation/app_tab_navigator.dart';
 import 'package:prova_conceito_target_sistemas/domain/entities/grid_item_entity.dart';
 import 'package:prova_conceito_target_sistemas/presentation/pages/home/home_dialogs.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/home/home_strings.dart';
 import 'package:prova_conceito_target_sistemas/presentation/viewmodels/grid_view_model.dart';
 
 class ControladorHome {
@@ -17,10 +18,7 @@ class ControladorHome {
 
   Future<void> onEdit(BuildContext context, GridViewModel modeloVisao) async {
     if (modeloVisao.itens.isEmpty) {
-      final String? criado = await HomeDialogs.showItemEditor(context);
-      if (criado != null) {
-        await modeloVisao.adicionar(criado);
-      }
+      await _criarNovoItem(context, modeloVisao);
       return;
     }
 
@@ -44,24 +42,34 @@ class ControladorHome {
   Future<void> onDelete(
     BuildContext context,
     GridViewModel modeloVisao,
-    GridItemEntity item,
   ) async {
+    final GridItemEntity? selecionado = await HomeDialogs.showItemPicker(
+      context,
+      modeloVisao.itens,
+      title: HomeStrings.pickItemToDeleteTitle,
+      trailingIcon: Icons.delete_outline,
+    );
+    if (!context.mounted || selecionado == null) {
+      return;
+    }
+
     final bool confirmou = await HomeDialogs.showDeleteConfirmation(context);
     if (confirmou) {
-      await modeloVisao.remover(item.id);
+      await modeloVisao.remover(selecionado.id);
     }
   }
 
   void onBottomNavTap(BuildContext context, int indice) {
-    switch (indice) {
-      case 0:
-        Navigator.of(context).pushNamed(AppRoutes.dashboard);
-        return;
-      case 1:
-        return;
-      case 2:
-        Navigator.of(context).pushNamed(AppRoutes.details);
-        return;
+    AppTabNavigator.navigate(context, indice, 1);
+  }
+
+  Future<void> _criarNovoItem(
+    BuildContext context,
+    GridViewModel modeloVisao,
+  ) async {
+    final String? criado = await HomeDialogs.showItemEditor(context);
+    if (criado != null) {
+      await modeloVisao.adicionar(criado);
     }
   }
 }

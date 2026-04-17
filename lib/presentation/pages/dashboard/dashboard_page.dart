@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:prova_conceito_target_sistemas/core/components/ds_bottom_nav.dart';
+import 'package:prova_conceito_target_sistemas/core/navigation/app_tab_navigator.dart';
 import 'package:prova_conceito_target_sistemas/core/routes/app_routes.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_colors.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_spacing.dart';
@@ -21,24 +22,7 @@ class DashboardPage extends StatelessWidget {
           vertical: DsSpacing.xl,
         ),
         children: [
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton.icon(
-              style: TextButton.styleFrom(
-                foregroundColor: DsColors.onPrimary,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: DsSpacing.sm,
-                  vertical: 4,
-                ),
-                visualDensity: VisualDensity.compact,
-              ),
-              onPressed: () => Navigator.of(
-                context,
-              ).pushNamedAndRemoveUntil(AppRoutes.login, (Route<dynamic> route) => false),
-              icon: const Icon(Icons.logout_rounded, size: 16),
-              label: const Text('Sair'),
-            ),
-          ),
+          _LogoutButton(onPressed: () => _onLogout(context)),
           const SizedBox(height: DsSpacing.sm),
           Text(
             DetailsStrings.appBarTitle,
@@ -79,18 +63,40 @@ class DashboardPage extends StatelessWidget {
       ),
       bottomNavigationBar: DsBottomNav(
         index: 0,
-        onTap: (int index) {
-          switch (index) {
-            case 0:
-              return;
-            case 1:
-              Navigator.of(context).pushNamed(AppRoutes.home);
-              return;
-            case 2:
-              Navigator.of(context).pushNamed(AppRoutes.details);
-              return;
-          }
-        },
+        onTap: (int index) => AppTabNavigator.navigate(context, index, 0),
+      ),
+    );
+  }
+
+  void _onLogout(BuildContext context) {
+    Navigator.of(context).pushNamedAndRemoveUntil(
+      AppRoutes.login,
+      (Route<dynamic> route) => false,
+    );
+  }
+}
+
+class _LogoutButton extends StatelessWidget {
+  const _LogoutButton({required this.onPressed});
+
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: Alignment.centerRight,
+      child: TextButton.icon(
+        style: TextButton.styleFrom(
+          foregroundColor: DsColors.onPrimary,
+          padding: const EdgeInsets.symmetric(
+            horizontal: DsSpacing.sm,
+            vertical: 4,
+          ),
+          visualDensity: VisualDensity.compact,
+        ),
+        onPressed: onPressed,
+        icon: const Icon(Icons.logout_rounded, size: 16),
+        label: const Text('Sair'),
       ),
     );
   }

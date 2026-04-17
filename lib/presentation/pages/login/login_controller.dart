@@ -27,6 +27,8 @@ class ControladorLogin {
     }
   }
 
+  bool _deveExibirErro(LoginResult resultado) => resultado != LoginResult.success;
+
   Future<void> submit(
     GlobalKey<FormState> chaveFormulario,
     LoginViewModel modeloVisao,
@@ -43,22 +45,12 @@ class ControladorLogin {
       return;
     }
 
-    switch (resultado) {
-      case LoginResult.success:
-        Navigator.of(context).pushReplacementNamed(AppRoutes.dashboard);
-        break;
-      case LoginResult.invalidEmail:
-      case LoginResult.invalidPassword:
-      case LoginResult.userNotFound:
-      case LoginResult.wrongPassword:
-      case LoginResult.invalidCredential:
-      case LoginResult.tooManyRequests:
-      case LoginResult.networkError:
-      case LoginResult.authFailed:
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(_mensagemParaResultado(resultado))),
-        );
-        break;
+    if (resultado == LoginResult.success) {
+      Navigator.of(context).pushReplacementNamed(AppRoutes.dashboard);
+    } else if (_deveExibirErro(resultado)) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(_mensagemParaResultado(resultado))),
+      );
     }
 
     modeloVisao.clearSubmitResult();

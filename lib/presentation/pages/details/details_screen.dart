@@ -3,7 +3,7 @@ import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:prova_conceito_target_sistemas/app/dependency_injection/injection_container.dart';
 import 'package:prova_conceito_target_sistemas/core/components/ds_bottom_nav.dart';
 import 'package:prova_conceito_target_sistemas/core/models/details_chart_datum.dart';
-import 'package:prova_conceito_target_sistemas/core/routes/app_routes.dart';
+import 'package:prova_conceito_target_sistemas/core/navigation/app_tab_navigator.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_colors.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_spacing.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_typography.dart';
@@ -47,22 +47,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
             if (_viewModel.mensagemErro != null) {
               return Center(child: Text(_viewModel.mensagemErro!));
             }
-            final ContagemLetrasDigitos contagem = _viewModel.contagemLetrasDigitos;
-            final int total = contagem.letras + contagem.digitos;
-            final List<DetailsChartDatum> chartData = <DetailsChartDatum>[
-              DetailsChartDatum(
-                label: DetailsStrings.lettersLabel,
-                value: contagem.letras,
-                color: DsColors.primaryLight,
-                percentage: total == 0 ? 0 : (contagem.letras * 100 / total),
-              ),
-              DetailsChartDatum(
-                label: DetailsStrings.digitsLabel,
-                value: contagem.digitos,
-                color: DsColors.tertiary,
-                percentage: total == 0 ? 0 : (contagem.digitos * 100 / total),
-              ),
-            ];
+            final List<DetailsChartDatum> chartData = _buildChartData();
             return ListView(
               children: <Widget>[
                 Text(
@@ -108,19 +93,37 @@ class _DetailsScreenState extends State<DetailsScreen> {
       ),
       bottomNavigationBar: DsBottomNav(
         index: 2,
-        onTap: (int index) {
-          switch (index) {
-            case 0:
-              Navigator.of(context).pushNamed(AppRoutes.dashboard);
-              return;
-            case 1:
-              Navigator.of(context).pushNamed(AppRoutes.home);
-              return;
-            case 2:
-              return;
-          }
-        },
+        onTap: (int index) => AppTabNavigator.navigate(context, index, 2),
       ),
     );
+  }
+
+  List<DetailsChartDatum> _buildChartData() {
+    final ContagemLetrasDigitos contagem = _viewModel.contagemLetrasDigitos;
+    final int total = contagem.letras + contagem.digitos;
+    final double percentualLetras = _percentual(contagem.letras, total);
+    final double percentualDigitos = _percentual(contagem.digitos, total);
+
+    return <DetailsChartDatum>[
+      DetailsChartDatum(
+        label: DetailsStrings.lettersLabel,
+        value: contagem.letras,
+        color: DsColors.primaryLight,
+        percentage: percentualLetras,
+      ),
+      DetailsChartDatum(
+        label: DetailsStrings.digitsLabel,
+        value: contagem.digitos,
+        color: DsColors.tertiary,
+        percentage: percentualDigitos,
+      ),
+    ];
+  }
+
+  double _percentual(int valor, int total) {
+    if (total == 0) {
+      return 0;
+    }
+    return valor * 100 / total;
   }
 }

@@ -67,9 +67,6 @@ abstract class LoginStoreBase with Store {
     }
   }
 
-
-
-
   bool _isValidEmail(String value) {
     final String trimmed = value.trim();
     return trimmed.contains('@') && trimmed.length > 3;

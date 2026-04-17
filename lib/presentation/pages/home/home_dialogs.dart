@@ -69,7 +69,10 @@ class HomeDialogs {
   static Future<GridItemEntity?> showItemPicker(
     BuildContext context,
     List<GridItemEntity> items,
-  ) async {
+    {
+    String title = HomeStrings.pickItemToEditTitle,
+    IconData trailingIcon = Icons.edit,
+  }) async {
     if (items.isEmpty) {
       return null;
     }
@@ -80,9 +83,9 @@ class HomeDialogs {
         return SafeArea(
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            children: [
+            children: <Widget>[
               const SizedBox(height: 8),
-              const Text('Selecione um item para editar'),
+              Text(title),
               const SizedBox(height: 8),
               Flexible(
                 child: ListView.builder(
@@ -96,7 +99,7 @@ class HomeDialogs {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
-                      trailing: const Icon(Icons.edit),
+                      trailing: Icon(trailingIcon),
                       onTap: () => Navigator.pop(ctx, item),
                     );
                   },

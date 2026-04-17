@@ -16,4 +16,6 @@ class HomeStrings {
   static const String deleteTitle = 'Excluir?';
   static const String deleteMessage = 'Esta ação não pode ser desfeita.';
   static const String deleteAction = 'Excluir';
+  static const String pickItemToEditTitle = 'Selecione um item para editar';
+  static const String pickItemToDeleteTitle = 'Selecione um item para remover';
 }

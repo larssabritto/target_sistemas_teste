@@ -56,25 +56,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ).copyWith(color: DsColors.onPrimary),
           ),
           const SizedBox(height: DsSpacing.lg),
-          Observer(
-            builder: (_) {
-              final GridItemEntity? item = _modeloVisao.itens.isNotEmpty
-                  ? _modeloVisao.itens.last
-                  : null;
-              final String contentText = _modeloVisao.itens
-                  .map((GridItemEntity e) => e.text)
-                  .join('\n');
-              return HomeInformationCard(
-                item: item,
-                contentText: contentText,
-                errorMessage: _modeloVisao.mensagemErro,
-                onEdit: () => _controlador.onEdit(context, _modeloVisao),
-                onDelete: item == null
-                    ? null
-                    : () => _controlador.onDelete(context, _modeloVisao, item),
-              );
-            },
-          ),
+          Observer(builder: (_) => _buildInformationCard(context)),
           const SizedBox(height: DsSpacing.md),
           HomeComposer(
             controller: _controladorRascunho,
@@ -90,6 +72,24 @@ class _HomeScreenState extends State<HomeScreen> {
         index: 1,
         onTap: (int index) => _controlador.onBottomNavTap(context, index),
       ),
+    );
+  }
+
+  Widget _buildInformationCard(BuildContext context) {
+    final GridItemEntity? item = _modeloVisao.itens.isNotEmpty
+        ? _modeloVisao.itens.last
+        : null;
+    final String contentText = _modeloVisao.itens
+        .map((GridItemEntity e) => e.text)
+        .join('\n');
+
+    return HomeInformationCard(
+      item: item,
+      contentText: contentText,
+      errorMessage: _modeloVisao.mensagemErro,
+      onEdit: () => _controlador.onEdit(context, _modeloVisao),
+      onDelete:
+          item == null ? null : () => _controlador.onDelete(context, _modeloVisao),
     );
   }
 }
