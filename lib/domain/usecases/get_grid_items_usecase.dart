@@ -1,4 +1,4 @@
-import 'package:prova_conceito_target_sistemas/domain/entities/grid_item.dart';
+import 'package:prova_conceito_target_sistemas/domain/entities/grid_item_entity.dart';
 import 'package:prova_conceito_target_sistemas/domain/repositories/grid_repository.dart';
 
 class ObterItensGradeUseCase {
@@ -6,5 +6,5 @@ class ObterItensGradeUseCase {
 
   final GridRepository _repositorio;
 
-  Future<List<GridItem>> call() => _repositorio.obterItens();
+  Future<List<GridItemEntity>> call() => _repositorio.obterItens();
 }

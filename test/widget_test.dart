@@ -1,15 +1,17 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:prova_conceito_target_sistemas/app/dependency_injection/injection_container.dart';
+import 'package:prova_conceito_target_sistemas/domain/enum/login_result_enum.dart';
 import 'package:prova_conceito_target_sistemas/domain/repositories/auth_repository.dart';
 import 'package:prova_conceito_target_sistemas/main.dart';
 
 class _FakeAuthRepository implements AuthRepository {
   @override
-  Future<void> signInWithEmailAndPassword({
+  Future<LoginResult> signInWithEmailAndPassword({
     required String email,
     required String password,
-  }) async {}
+  }) async =>
+      LoginResult.success;
 }
 
 void main() {

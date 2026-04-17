@@ -6,7 +6,7 @@ Camada responsavel por obter, transformar e persistir dados.
 - Implementar contratos do dominio (`repositories/`)
 - Ler/escrever dados em fontes locais (`datasources/`)
 - Persistir estado para funcionamento offline (`services/`)
-- Converter entre formatos de persistencia e entidades (`dto/`)
+- Mapear entidades para formatos de persistência (`mappers/`, p.ex. JSON)
 
 ## Decisões tecnicas
 - Persistencia local via `SharedPreferences` para manter itens sem internet

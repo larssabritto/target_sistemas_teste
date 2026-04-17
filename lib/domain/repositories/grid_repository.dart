@@ -1,7 +1,7 @@
-import 'package:prova_conceito_target_sistemas/domain/entities/grid_item.dart';
+import 'package:prova_conceito_target_sistemas/domain/entities/grid_item_entity.dart';
 
-abstract class GridRepository {
-  Future<List<GridItem>> obterItens();
+abstract interface class GridRepository {
+  Future<List<GridItemEntity>> obterItens();
 
   Future<void> adicionarItem(String texto);
 

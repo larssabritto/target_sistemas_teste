@@ -4,10 +4,10 @@ import 'package:prova_conceito_target_sistemas/app/dependency_injection/injectio
 import 'package:prova_conceito_target_sistemas/core/routes/app_routes.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_theme.dart';
 import 'package:prova_conceito_target_sistemas/firebase_options.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/dashboard/dashboard_page.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/details/details_screen.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/home/home_screen.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/login/login_screen.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/dashboard/dashboard_page.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/details/details_screen.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/home/home_screen.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/login/login_screen.dart';
 import 'package:prova_conceito_target_sistemas/presentation/viewmodels/grid_view_model.dart';
 import 'package:prova_conceito_target_sistemas/presentation/viewmodels/login_view_model.dart';
 

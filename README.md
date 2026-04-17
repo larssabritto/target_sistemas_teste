@@ -136,5 +136,8 @@ Sugestão: adicionar capturas de ecrã ou *GIF* em `assets/images/` e referencia
 ## ⚠️ Limitações conhecidas
 
 - Os testes de integração usam `AuthRepository` simulado (*fake*) quando `INTEGRATION_TEST_EMAIL` / `INTEGRATION_TEST_PASSWORD` não são definidos; com *secrets* no *GitHub* ou `--dart-define` local, usam *Firebase* real.
-- É necessário ter o Flutter configurado localmente (ou via *FVM*) para executar os comandos.
+- É necessário ter o Flutter configurado localmente para executar os comandos.
 - As mensagens de erro de autenticação cobrem os códigos mais frequentes do *FirebaseAuth*, não a totalidade dos casos possíveis.
+
+
+## 

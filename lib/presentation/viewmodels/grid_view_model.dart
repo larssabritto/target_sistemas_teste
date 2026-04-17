@@ -1,4 +1,4 @@
-import 'package:prova_conceito_target_sistemas/domain/entities/grid_item.dart';
+import 'package:prova_conceito_target_sistemas/domain/entities/grid_item_entity.dart';
 import 'package:prova_conceito_target_sistemas/presentation/stores/grid_store.dart';
 
 class GridViewModel {
@@ -6,7 +6,7 @@ class GridViewModel {
 
   final GridStore _loja;
 
-  List<GridItem> get itens => _loja.itens;
+  List<GridItemEntity> get itens => _loja.itens;
   String? get mensagemErro => _loja.mensagemErro;
   int get contagemLinhas => _loja.contagemLinhas;
   int get totalEdicoes => _loja.totalEdicoes;
