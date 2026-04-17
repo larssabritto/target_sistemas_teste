@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:prova_conceito_target_sistemas/domain/entities/grid_item.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/home/home_strings.dart';
+import 'package:prova_conceito_target_sistemas/domain/entities/grid_item_entity.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/home/home_strings.dart';
 
 class HomeDialogs {
   static Future<String?> showItemEditor(
     BuildContext context, {
-    GridItem? item,
+    GridItemEntity? item,
   }) async {
     String draft = item?.text ?? '';
 
@@ -66,15 +66,15 @@ class HomeDialogs {
     return ok == true;
   }
 
-  static Future<GridItem?> showItemPicker(
+  static Future<GridItemEntity?> showItemPicker(
     BuildContext context,
-    List<GridItem> items,
+    List<GridItemEntity> items,
   ) async {
     if (items.isEmpty) {
       return null;
     }
 
-    return showModalBottomSheet<GridItem>(
+    return showModalBottomSheet<GridItemEntity>(
       context: context,
       builder: (BuildContext ctx) {
         return SafeArea(
@@ -89,7 +89,7 @@ class HomeDialogs {
                   shrinkWrap: true,
                   itemCount: items.length,
                   itemBuilder: (BuildContext context, int index) {
-                    final GridItem item = items[index];
+                    final GridItemEntity item = items[index];
                     return ListTile(
                       title: Text(
                         item.text,

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:prova_conceito_target_sistemas/core/routes/app_routes.dart';
-import 'package:prova_conceito_target_sistemas/domain/entities/grid_item.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/home/home_dialogs.dart';
+import 'package:prova_conceito_target_sistemas/domain/entities/grid_item_entity.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/home/home_dialogs.dart';
 import 'package:prova_conceito_target_sistemas/presentation/viewmodels/grid_view_model.dart';
 
 class ControladorHome {
@@ -24,7 +24,7 @@ class ControladorHome {
       return;
     }
 
-    final GridItem? selecionado = await HomeDialogs.showItemPicker(
+    final GridItemEntity? selecionado = await HomeDialogs.showItemPicker(
       context,
       modeloVisao.itens,
     );
@@ -44,7 +44,7 @@ class ControladorHome {
   Future<void> onDelete(
     BuildContext context,
     GridViewModel modeloVisao,
-    GridItem item,
+    GridItemEntity item,
   ) async {
     final bool confirmou = await HomeDialogs.showDeleteConfirmation(context);
     if (confirmou) {

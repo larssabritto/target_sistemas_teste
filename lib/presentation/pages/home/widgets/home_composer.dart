@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_colors.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_spacing.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_typography.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/home/home_strings.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/home/home_strings.dart';
 
 class HomeComposer extends StatelessWidget {
   const HomeComposer({

@@ -4,10 +4,10 @@ import 'package:prova_conceito_target_sistemas/app/dependency_injection/injectio
 import 'package:prova_conceito_target_sistemas/core/theme/ds_colors.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_spacing.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_typography.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/login/login_controller.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/login/login_strings.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/login/widgets/login_card.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/login/widgets/login_theme_tokens.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/login/login_controller.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/login/login_strings.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/login/widgets/login_card.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/login/widgets/login_theme_tokens.dart';
 import 'package:prova_conceito_target_sistemas/presentation/viewmodels/login_view_model.dart';
 
 class LoginScreen extends StatefulWidget {

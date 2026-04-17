@@ -7,9 +7,9 @@ import 'package:prova_conceito_target_sistemas/core/routes/app_routes.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_colors.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_spacing.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_typography.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/details/details_strings.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/details/widgets/details_doughnut_chart.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/details/widgets/details_stat_tile.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/details/details_strings.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/details/widgets/details_doughnut_chart.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/details/widgets/details_stat_tile.dart';
 import 'package:prova_conceito_target_sistemas/presentation/stores/grid_store.dart';
 import 'package:prova_conceito_target_sistemas/presentation/viewmodels/grid_view_model.dart';
 

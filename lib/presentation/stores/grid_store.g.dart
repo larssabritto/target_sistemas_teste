@@ -42,13 +42,13 @@ mixin _$GridStore on GridStoreBase, Store {
   late final _$itensAtom = Atom(name: 'GridStoreBase.itens', context: context);
 
   @override
-  ObservableList<GridItem> get itens {
+  ObservableList<GridItemEntity> get itens {
     _$itensAtom.reportRead();
     return super.itens;
   }
 
   @override
-  set itens(ObservableList<GridItem> value) {
+  set itens(ObservableList<GridItemEntity> value) {
     _$itensAtom.reportWrite(value, super.itens, () {
       super.itens = value;
     });

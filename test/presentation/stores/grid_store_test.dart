@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:prova_conceito_target_sistemas/domain/entities/grid_item.dart';
+import 'package:prova_conceito_target_sistemas/domain/entities/grid_item_entity.dart';
 import 'package:prova_conceito_target_sistemas/domain/repositories/grid_repository.dart';
 import 'package:prova_conceito_target_sistemas/domain/usecases/add_grid_item_usecase.dart';
 import 'package:prova_conceito_target_sistemas/domain/usecases/delete_grid_item_usecase.dart';
@@ -8,7 +8,7 @@ import 'package:prova_conceito_target_sistemas/domain/usecases/update_grid_item_
 import 'package:prova_conceito_target_sistemas/presentation/stores/grid_store.dart';
 
 class _RepositorioGradeFake implements GridRepository {
-  final List<GridItem> _itens = <GridItem>[];
+  final List<GridItemEntity> _itens = <GridItemEntity>[];
   int _contadorId = 0;
 
   @override
@@ -16,7 +16,7 @@ class _RepositorioGradeFake implements GridRepository {
     final DateTime agora = DateTime.now();
     _contadorId++;
     _itens.add(
-      GridItem(
+      GridItemEntity(
         id: _contadorId.toString(),
         text: texto,
         createdAt: agora,
@@ -28,11 +28,11 @@ class _RepositorioGradeFake implements GridRepository {
 
   @override
   Future<void> atualizarItem(String id, String texto) async {
-    final int indice = _itens.indexWhere((GridItem e) => e.id == id);
+    final int indice = _itens.indexWhere((GridItemEntity e) => e.id == id);
     if (indice < 0) {
       return;
     }
-    final GridItem atual = _itens[indice];
+    final GridItemEntity atual = _itens[indice];
     _itens[indice] = atual.copyWith(
       text: texto,
       lastModifiedAt: DateTime.now(),
@@ -41,13 +41,13 @@ class _RepositorioGradeFake implements GridRepository {
   }
 
   @override
-  Future<List<GridItem>> obterItens() async {
-    return List<GridItem>.of(_itens);
+  Future<List<GridItemEntity>> obterItens() async {
+    return List<GridItemEntity>.of(_itens);
   }
 
   @override
   Future<void> removerItem(String id) async {
-    _itens.removeWhere((GridItem e) => e.id == id);
+    _itens.removeWhere((GridItemEntity e) => e.id == id);
   }
 }
 

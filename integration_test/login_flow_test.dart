@@ -5,12 +5,13 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:get_it/get_it.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:prova_conceito_target_sistemas/app/dependency_injection/injection_container.dart';
+import 'package:prova_conceito_target_sistemas/domain/enum/login_result_enum.dart';
 import 'package:prova_conceito_target_sistemas/domain/repositories/auth_repository.dart';
 import 'package:prova_conceito_target_sistemas/firebase_options.dart';
 import 'package:prova_conceito_target_sistemas/main.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/details/details_strings.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/home/home_strings.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/login/login_strings.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/details/details_strings.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/home/home_strings.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/login/login_strings.dart';
 
 /// No **Linux** (`integration_test -d linux`), o Firebase Auth não expõe os canais Pigeon
 /// necessários (erro em `registerIdTokenListener`, app duplicada com mocks, etc.). Aqui o login
@@ -36,10 +37,11 @@ bool get _useRealFirebaseAuth =>
 
 class _FakeAuthRepository implements AuthRepository {
   @override
-  Future<void> signInWithEmailAndPassword({
+  Future<LoginResult> signInWithEmailAndPassword({
     required String email,
     required String password,
-  }) async {}
+  }) async =>
+      LoginResult.success;
 }
 
 Future<void> _bootstrapForTest() async {

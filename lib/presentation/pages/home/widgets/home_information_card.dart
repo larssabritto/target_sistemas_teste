@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_colors.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_spacing.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_typography.dart';
-import 'package:prova_conceito_target_sistemas/domain/entities/grid_item.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/home/home_strings.dart';
+import 'package:prova_conceito_target_sistemas/domain/entities/grid_item_entity.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/home/home_strings.dart';
 
 class HomeInformationCard extends StatelessWidget {
   const HomeInformationCard({
@@ -15,7 +15,7 @@ class HomeInformationCard extends StatelessWidget {
     required this.onDelete,
   });
 
-  final GridItem? item;
+  final GridItemEntity? item;
   final String contentText;
   final String? errorMessage;
   final VoidCallback onEdit;

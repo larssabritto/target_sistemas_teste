@@ -19,9 +19,9 @@ abstract final class DetailsStrings {
   static const String failuresRuleDescription =
       'FalhaCache, FalhaSerializacao e mapper centralizado';
 
-  static const String dtoServiceRuleTitle = 'DTO e Service';
+  static const String dtoServiceRuleTitle = 'Mapper e Service';
   static const String dtoServiceRuleDescription =
-      'ItemGradeDto e ServicoPersistenciaGradeSharedPrefs';
+      'GridItemEntity (entidade) + mapper JSON e ServicoPersistenciaGradeSharedPrefs';
 
   static const String testsRuleTitle = 'Testes';
   static const String testsRuleDescription = 'Unitários, Widget e Integração';

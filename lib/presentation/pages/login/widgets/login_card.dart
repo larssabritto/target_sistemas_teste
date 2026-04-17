@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:prova_conceito_target_sistemas/core/components/ds_pill_text_form_field.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_spacing.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_typography.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/login/login_strings.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/login/login_strings.dart';
 
 class LoginCard extends StatelessWidget {
   const LoginCard({

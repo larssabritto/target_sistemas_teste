@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/login/login_controller.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/login/login_controller.dart';
 import 'package:prova_conceito_target_sistemas/presentation/viewmodels/login_view_model.dart';
 
 class _MockLoginViewModel extends Mock implements LoginViewModel {}

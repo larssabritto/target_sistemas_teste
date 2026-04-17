@@ -1,12 +1,12 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:prova_conceito_target_sistemas/core/errors/failures.dart';
-import 'package:prova_conceito_target_sistemas/data/dto/grid_item_dto.dart';
-import 'package:prova_conceito_target_sistemas/domain/entities/grid_item.dart';
+import 'package:prova_conceito_target_sistemas/data/mappers/grid_item_json_mapper.dart';
+import 'package:prova_conceito_target_sistemas/domain/entities/grid_item_entity.dart';
 
 void main() {
-  group('ItemGradeDto', () {
-    test('deve converter entidade para dto e voltar sem perder dados', () {
-      final entidade = GridItem(
+  group('gridItemJsonMapper', () {
+    test('deve serializar e desserializar GridItemEntity sem perder dados', () {
+      final entidade = GridItemEntity(
         id: '1',
         text: 'abc123',
         createdAt: DateTime.parse('2026-01-01T10:00:00.000'),
@@ -14,8 +14,8 @@ void main() {
         editCount: 2,
       );
 
-      final dto = ItemGradeDto.fromEntity(entidade);
-      final restaurado = dto.toEntity();
+      final json = gridItemEntityToJson(entidade);
+      final restaurado = gridItemEntityFromJson(json);
 
       expect(restaurado.id, entidade.id);
       expect(restaurado.text, entidade.text);
@@ -28,7 +28,7 @@ void main() {
       final invalido = <String, dynamic>{'id': '1'};
 
       expect(
-        () => ItemGradeDto.fromJson(invalido),
+        () => gridItemEntityFromJson(invalido),
         throwsA(isA<FalhaSerializacao>()),
       );
     });

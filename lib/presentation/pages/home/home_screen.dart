@@ -5,12 +5,12 @@ import 'package:prova_conceito_target_sistemas/core/components/ds_bottom_nav.dar
 import 'package:prova_conceito_target_sistemas/core/theme/ds_colors.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_spacing.dart';
 import 'package:prova_conceito_target_sistemas/core/theme/ds_typography.dart';
-import 'package:prova_conceito_target_sistemas/domain/entities/grid_item.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/home/home_controller.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/home/home_strings.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/home/widgets/home_composer.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/home/widgets/home_footer.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/home/widgets/home_information_card.dart';
+import 'package:prova_conceito_target_sistemas/domain/entities/grid_item_entity.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/home/home_controller.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/home/home_strings.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/home/widgets/home_composer.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/home/widgets/home_footer.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/home/widgets/home_information_card.dart';
 import 'package:prova_conceito_target_sistemas/presentation/viewmodels/grid_view_model.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -58,11 +58,11 @@ class _HomeScreenState extends State<HomeScreen> {
           const SizedBox(height: DsSpacing.lg),
           Observer(
             builder: (_) {
-              final GridItem? item = _modeloVisao.itens.isNotEmpty
+              final GridItemEntity? item = _modeloVisao.itens.isNotEmpty
                   ? _modeloVisao.itens.last
                   : null;
               final String contentText = _modeloVisao.itens
-                  .map((GridItem e) => e.text)
+                  .map((GridItemEntity e) => e.text)
                   .join('\n');
               return HomeInformationCard(
                 item: item,

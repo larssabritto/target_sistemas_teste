@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:prova_conceito_target_sistemas/core/routes/app_routes.dart';
 import 'package:prova_conceito_target_sistemas/domain/enum/login_result_enum.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/login/login_strings.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/login/login_strings.dart';
 import 'package:prova_conceito_target_sistemas/presentation/viewmodels/login_view_model.dart';
 
 class ControladorLogin {

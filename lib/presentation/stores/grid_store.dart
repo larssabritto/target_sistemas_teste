@@ -1,7 +1,7 @@
 import 'package:mobx/mobx.dart';
 import 'package:prova_conceito_target_sistemas/core/errors/falha_mensagem_mapper.dart';
 import 'package:prova_conceito_target_sistemas/core/validators/texto_validador.dart';
-import 'package:prova_conceito_target_sistemas/domain/entities/grid_item.dart';
+import 'package:prova_conceito_target_sistemas/domain/entities/grid_item_entity.dart';
 import 'package:prova_conceito_target_sistemas/domain/usecases/add_grid_item_usecase.dart';
 import 'package:prova_conceito_target_sistemas/domain/usecases/delete_grid_item_usecase.dart';
 import 'package:prova_conceito_target_sistemas/domain/usecases/get_grid_items_usecase.dart';
@@ -34,7 +34,7 @@ abstract class GridStoreBase with Store {
   final AtualizarItemGradeUseCase _atualizarItem;
   final RemoverItemGradeUseCase _removerItem;
   @observable
-  ObservableList<GridItem> itens = ObservableList<GridItem>();
+  ObservableList<GridItemEntity> itens = ObservableList<GridItemEntity>();
 
   @observable
   String? mensagemErro;
@@ -44,17 +44,17 @@ abstract class GridStoreBase with Store {
 
   @computed
   int get totalEdicoes =>
-      itens.fold<int>(0, (int soma, GridItem e) => soma + e.editCount);
+      itens.fold<int>(0, (int soma, GridItemEntity e) => soma + e.editCount);
 
   @computed
   int get totalCaracteres =>
-      itens.fold<int>(0, (int soma, GridItem e) => soma + e.text.length);
+      itens.fold<int>(0, (int soma, GridItemEntity e) => soma + e.text.length);
 
   @computed
   ContagemLetrasDigitos get contagemLetrasDigitos {
     int letras = 0;
     int digitos = 0;
-    for (final GridItem item in itens) {
+    for (final GridItemEntity item in itens) {
       for (int i = 0; i < item.text.length; i++) {
         final int c = item.text.codeUnitAt(i);
         if (_ehLetra(c)) {
@@ -71,8 +71,8 @@ abstract class GridStoreBase with Store {
   Future<void> carregar() async {
     mensagemErro = null;
     try {
-      final List<GridItem> lista = await _obterItens();
-      itens = ObservableList<GridItem>.of(lista);
+      final List<GridItemEntity> lista = await _obterItens();
+      itens = ObservableList<GridItemEntity>.of(lista);
     } on Object catch (erro) {
       mensagemErro = FalhaMensagemMapper.mapear(erro);
     }

@@ -1,5 +1,5 @@
-class GridItem {
-  const GridItem({
+class GridItemEntity {
+  const GridItemEntity({
     required this.id,
     required this.text,
     required this.createdAt,
@@ -13,12 +13,12 @@ class GridItem {
   final DateTime lastModifiedAt;
   final int editCount;
 
-  GridItem copyWith({
+  GridItemEntity copyWith({
     String? text,
     DateTime? lastModifiedAt,
     int? editCount,
   }) {
-    return GridItem(
+    return GridItemEntity(
       id: id,
       text: text ?? this.text,
       createdAt: createdAt,

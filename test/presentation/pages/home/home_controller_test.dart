@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
-import 'package:prova_conceito_target_sistemas/presentation/modules/home/home_controller.dart';
+import 'package:prova_conceito_target_sistemas/presentation/pages/home/home_controller.dart';
 import 'package:prova_conceito_target_sistemas/presentation/viewmodels/grid_view_model.dart';
 
 class _MockGridViewModel extends Mock implements GridViewModel {}

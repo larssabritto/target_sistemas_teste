@@ -1,11 +1,11 @@
 import 'dart:convert';
 
-import 'package:prova_conceito_target_sistemas/data/dto/grid_item_dto.dart';
+import 'package:prova_conceito_target_sistemas/data/mappers/grid_item_json_mapper.dart';
 import 'package:prova_conceito_target_sistemas/data/services/grid_persistence_service.dart';
-import 'package:prova_conceito_target_sistemas/domain/entities/grid_item.dart';
+import 'package:prova_conceito_target_sistemas/domain/entities/grid_item_entity.dart';
 
 abstract class GridLocalDataSource {
-  Future<List<GridItem>> obterItens();
+  Future<List<GridItemEntity>> obterItens();
 
   Future<void> adicionarItem(String texto);
 
@@ -19,7 +19,7 @@ class GridLocalDataSourceImpl implements GridLocalDataSource {
 
   static const String _chaveArmazenamento = 'grid_items';
   final ServicoPersistenciaGrade _servicoPersistencia;
-  final List<GridItem> _itens = <GridItem>[];
+  final List<GridItemEntity> _itens = <GridItemEntity>[];
   bool _inicializado = false;
 
   String _novoId() => DateTime.now().microsecondsSinceEpoch.toString();
@@ -36,24 +36,22 @@ class GridLocalDataSourceImpl implements GridLocalDataSource {
       ..addAll(
         dadosBrutos
             .map((String e) => jsonDecode(e) as Map<String, dynamic>)
-            .map(ItemGradeDto.fromJson)
-            .map((ItemGradeDto dto) => dto.toEntity()),
+            .map(gridItemEntityFromJson),
       );
     _inicializado = true;
   }
 
   Future<void> _persistir() async {
     final List<String> dadosBrutos = _itens
-        .map(ItemGradeDto.fromEntity)
-        .map((ItemGradeDto dto) => jsonEncode(dto.toJson()))
+        .map((GridItemEntity e) => jsonEncode(gridItemEntityToJson(e)))
         .toList();
     await _servicoPersistencia.salvar(_chaveArmazenamento, dadosBrutos);
   }
 
   @override
-  Future<List<GridItem>> obterItens() async {
+  Future<List<GridItemEntity>> obterItens() async {
     await _garantirInicializacao();
-    return List<GridItem>.unmodifiable(_itens);
+    return List<GridItemEntity>.unmodifiable(_itens);
   }
 
   @override
@@ -61,7 +59,7 @@ class GridLocalDataSourceImpl implements GridLocalDataSource {
     await _garantirInicializacao();
     final DateTime agora = DateTime.now();
     _itens.add(
-      GridItem(
+      GridItemEntity(
         id: _novoId(),
         text: texto,
         createdAt: agora,
@@ -75,11 +73,11 @@ class GridLocalDataSourceImpl implements GridLocalDataSource {
   @override
   Future<void> atualizarItem(String id, String texto) async {
     await _garantirInicializacao();
-    final int indice = _itens.indexWhere((GridItem e) => e.id == id);
+    final int indice = _itens.indexWhere((GridItemEntity e) => e.id == id);
     if (indice < 0) {
       return;
     }
-    final GridItem atual = _itens[indice];
+    final GridItemEntity atual = _itens[indice];
     _itens[indice] = atual.copyWith(
       text: texto,
       lastModifiedAt: DateTime.now(),
@@ -91,7 +89,7 @@ class GridLocalDataSourceImpl implements GridLocalDataSource {
   @override
   Future<void> removerItem(String id) async {
     await _garantirInicializacao();
-    _itens.removeWhere((GridItem e) => e.id == id);
+    _itens.removeWhere((GridItemEntity e) => e.id == id);
     await _persistir();
   }
 }
